@@ -145,10 +145,13 @@ export function createScene(canvas) {
   let last = performance.now();
 
   function project() {
-    const s = Math.max(W / PLATE.w, H / PLATE.h);
+    const mobile = window.innerWidth <= 720;
+    const stageH = mobile ? H * 1.04 : H;
+    const stageTop = mobile ? H * 0.06 : 0;
+    const s = Math.max(W / PLATE.w, stageH / PLATE.h);
     scale = s;
     ox = (W - PLATE.w * s) * posXFrac();
-    oy = (H - PLATE.h * s) * 0.5;
+    oy = stageTop + (stageH - PLATE.h * s) * 0.5;
     for (let i = 0; i < N; i++) {
       homeX[i] = imgX[i] * PLATE.w * s + ox;
       homeY[i] = imgY[i] * PLATE.h * s + oy;

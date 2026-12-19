@@ -213,6 +213,7 @@ svg{display:block}
 .rating__text span{font-size:10px;line-height:1.3;color:var(--faint);max-width:15ch}
 
 /* glass data cards */
+.deck-after{display:none}
 .glass-deck{
   position:absolute;
   right:var(--pad);
@@ -633,16 +634,30 @@ svg{display:block}
   .hero{padding-bottom:96px}
   .hero__cta{flex-direction:column;align-items:flex-start;gap:12px}
   .rating__text span{max-width:none;white-space:nowrap;font-size:9.5px;color:rgba(226,238,248,.62);text-shadow:0 1px 10px rgba(4,7,10,.95)}
+  .rating{
+    background:rgba(6,10,14,.55);
+    backdrop-filter:blur(9px);
+    -webkit-backdrop-filter:blur(9px);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:999px;
+    padding:7px 12px 7px 9px;
+    margin-top:4px;
+  }
+  .rating__text span{color:rgba(226,238,248,.72)}
   .rating__text strong{text-shadow:0 1px 10px rgba(4,7,10,.95)}
   .hero__copy{margin-top:clamp(8px,4vh,40px)}
-  .glass-deck{
-    position:static;
+  .deck--hero{display:none}
+  .deck-after{
+    display:flex;
     flex-direction:row;
     align-items:stretch;
     gap:10px;
-    margin-top:26px;
-    width:100%;
+    padding:0 var(--pad) 30px;
+    background:var(--ink);
   }
+  .deck-after .glass{flex:1 1 0;min-width:0}
+  .hero__cta{gap:14px}
+  .rating{margin-top:2px}
   .glass{width:auto;flex:1 1 0;min-width:0;padding:11px 12px 9px}
   .glass--offset{margin-right:0}
   .glass__value{font-size:18px}
@@ -669,8 +684,10 @@ svg{display:block}
 /* ——— photographic hero at phone widths ——— */
 @media (max-width:720px){
   .hero-track{height:200vh}
-  .hero__plate,.hero__film{object-position:70% 50%}
+  .hero__plate,.hero__film{object-position:70% 50%;top:6%;height:104%}
   .glass-deck{margin-top:20px}
+  .hero__cta{flex-direction:row;align-items:center;gap:12px}
+  .hero__copy{margin-top:clamp(6px,3vh,26px)}
   .hero__scrim{
     background:
       linear-gradient(180deg,rgba(4,7,10,.88) 0%,rgba(4,7,10,.58) 30%,rgba(4,7,10,.34) 56%,rgba(4,7,10,.62) 82%,#05080b 100%);
