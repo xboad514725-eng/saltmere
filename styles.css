@@ -631,8 +631,9 @@ svg{display:block}
 }
 @media (max-width:820px){
   .hero{padding-bottom:96px}
-  .hero__cta{flex-direction:column;align-items:flex-start;gap:16px}
-  .rating__text span{max-width:none;white-space:nowrap}
+  .hero__cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .rating__text span{max-width:none;white-space:nowrap;font-size:9.5px;color:rgba(226,238,248,.62);text-shadow:0 1px 10px rgba(4,7,10,.95)}
+  .rating__text strong{text-shadow:0 1px 10px rgba(4,7,10,.95)}
   .hero__copy{margin-top:clamp(8px,4vh,40px)}
   .glass-deck{
     position:static;
@@ -669,6 +670,7 @@ svg{display:block}
 @media (max-width:720px){
   .hero-track{height:200vh}
   .hero__plate,.hero__film{object-position:70% 50%}
+  .glass-deck{margin-top:20px}
   .hero__scrim{
     background:
       linear-gradient(180deg,rgba(4,7,10,.88) 0%,rgba(4,7,10,.58) 30%,rgba(4,7,10,.34) 56%,rgba(4,7,10,.62) 82%,#05080b 100%);
