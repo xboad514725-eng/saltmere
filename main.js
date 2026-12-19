@@ -15,7 +15,44 @@ document.querySelectorAll('meta[name="description"]').forEach((m) => {
   m.setAttribute('content', `${BRAND}: tides, first blooms and the water between them. ${TAGLINE}`);
 });
 
-/* ——— hero scene ——— */
+/* ——— hero: plate, scrubbed clip, blossom particles ——— */
+const heroTrack = document.getElementById('heroTrack');
+const film = document.getElementById('film');
+
+/* pull the clip in as a blob so seeking works wherever the page is hosted */
+if (film && film.dataset.src) {
+  fetch(film.dataset.src)
+    .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+    .then((blob) => {
+      film.src = URL.createObjectURL(blob);
+      film.addEventListener('loadeddata', () => { film.classList.add('is-ready'); scrub(); }, { once: true });
+      film.load();
+    })
+    .catch(() => { /* the poster stays */ });
+}
+
+let scrubbing = false;
+function scrub() {
+  scrubbing = false;
+  if (!heroTrack) return;
+  const rect = heroTrack.getBoundingClientRect();
+  const span = Math.max(1, rect.height - window.innerHeight);
+  const p = Math.min(1, Math.max(0, -rect.top / span));
+  if (film && film.duration && isFinite(film.duration)) {
+    const t = Math.min(film.duration - 0.05, Math.max(0, p * film.duration));
+    if (Math.abs(film.currentTime - t) > 0.03) {
+      try { film.currentTime = t; } catch (e) {}
+    }
+  }
+  if (heroTrack) heroTrack.style.setProperty('--p', p.toFixed(3));
+}
+window.addEventListener('scroll', () => {
+  if (scrubbing) return;
+  scrubbing = true;
+  requestAnimationFrame(scrub);
+}, { passive: true });
+window.addEventListener('resize', scrub);
+
 const canvas = document.getElementById('scene');
 const scene = createScene(canvas);
 if (!scene) document.body.classList.add('no-scene');
@@ -32,11 +69,18 @@ if (scene) {
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      scene.setPointer((lastX / window.innerWidth) * 2 - 1, -((lastY / window.innerHeight) * 2 - 1));
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if (lastX < r.left || lastX > r.right || lastY < r.top || lastY > r.bottom) {
+        scene.clearPointer();
+        return;
+      }
+      scene.setPointer(((lastX - r.left) / r.width) * 2 - 1, -(((lastY - r.top) / r.height) * 2 - 1));
     });
   }, { passive: true });
 
-  window.addEventListener('pointerleave', () => scene.setPointer(-2, -2));
+  window.addEventListener('pointerdown', () => scene.poke(), { passive: true });
+  window.addEventListener('pointerleave', () => scene.clearPointer());
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -48,6 +92,8 @@ if (scene) {
     });
   }, { passive: true });
 }
+
+scrub();
 
 /* ——— nav ——— */
 const nav = document.getElementById('nav');
